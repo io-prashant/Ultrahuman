@@ -1,0 +1,24 @@
+{
+  "pngs": [
+    "assets/pngs/1.png",
+    "assets/pngs/2.png",
+    "assets/pngs/3.png",
+    "assets/pngs/4.png"
+  ],
+  "clips": [
+    "assets/clips/1.mp4",
+    "assets/clips/2.mp4",
+    "assets/clips/3.mp4",
+    "assets/clips/shop_board.mp4",
+    "assets/clips/shop_board.mp4"
+  ],
+  "clip_starts": [
+    0,
+    0,
+    0,
+    0,
+    1.26
+  ],
+  "audio": "assets/reference_audio.wav",
+  "text": {}
+}
