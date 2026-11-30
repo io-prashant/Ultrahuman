@@ -97,6 +97,17 @@ def build(cfg):
     return I
 
 
+def build_overlays(cfg):
+    O = []
+    a = Item(timg('SAB BRANDS', 'Anton.ttf', 170, RED, shadow=True), 13.80, 14.40, 'wipe', .15, cy=.70); O.append(a)
+    b = Item(timg('EK HI JAGAH', 'Anton.ttf', 120, WHITE, shadow=True), 13.95, 14.40, 'wipe', .15, cy=.78); O.append(b)
+    O.append(Item(timg('asli', 'Allura.ttf', 200, WHITE, shadow=True), 18.05, 19.20, 'write', .35, cy=.44, rot=6))
+    O.append(Item(timg('DHAMAKA', 'Anton.ttf', 215, RED, shadow=True), 18.30, 19.20, 'wipe', .25, cy=.52, scale_to=1.06))
+    p = Item(timg(cfg.get('place', 'PADRAUNA'), 'Anton.ttf', 120, GOLD, shadow=True), 19.45, DUR, 'wipe', .2, cy=.83); p.band = True; O.append(p)
+    ph = Item(timg(cfg.get('phone', '72669 59011'), 'Anton.ttf', 150, WHITE, shadow=True), 19.65, DUR, 'whip', .25, cy=.90); ph.band = True; O.append(ph)
+    return O
+
+
 def footage(cfg):
     """Build the 12.25-20.98 s footage track as one frame array plan: list of (clip, start, n_frames)."""
     plan = cfg['footage']; grade = cfg.get('grade', '')
@@ -138,6 +149,21 @@ def render(cfg, out, stills=None):
             '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(round(TEXT_END * FPS)): enc.stdin.write(text_frame(i / FPS).tobytes())
+    if 'montage' in cfg:
+        import montage
+        ov = build_overlays(cfg)
+        def overlay(f, t):
+            act = [o for o in ov if o.t0 <= t < o.t1]
+            if not act: return f
+            cv = Image.fromarray(f).convert('RGBA')
+            if any(getattr(o, 'band', False) for o in act):
+                g = np.zeros((H, W, 4), np.uint8); ramp = np.clip((np.arange(H) - H * .6) / (H * .4), 0, 1) * 200
+                g[..., 3] = ramp[:, None].astype(np.uint8); cv.alpha_composite(Image.fromarray(g))
+            for o in act: o.draw(cv, t)
+            return np.asarray(cv.convert('RGB'))
+        for shot in cfg['montage']:
+            for f in montage.render_shot(shot, W, H, cfg.get('grade', ''), overlay): enc.stdin.write(f.tobytes())
+        enc.stdin.close(); enc.wait(); return print('wrote', out)
     t = TEXT_END
     for fr, idx in footage(cfg):
         for j in idx:

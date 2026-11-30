@@ -14,5 +14,158 @@
       "start": 0,
       "dur": 4.78
     }
+  ],
+  "montage": [
+    {
+      "clip": "assets/clips/walkthrough.mp4",
+      "start": 0.2,
+      "src": 0.45,
+      "slot": [
+        12.25,
+        12.7
+      ],
+      "light": "dark"
+    },
+    {
+      "clip": "assets/clips/walkthrough.mp4",
+      "start": 0.65,
+      "src": 0.25,
+      "slot": [
+        12.7,
+        12.95
+      ],
+      "light": "flicker"
+    },
+    {
+      "clip": "assets/clips/walkthrough.mp4",
+      "start": 0.3,
+      "src": 1.25,
+      "slot": [
+        12.95,
+        13.75
+      ],
+      "in": "flash",
+      "push": [
+        1.0,
+        1.07
+      ],
+      "out": "whip"
+    },
+    {
+      "clip": "assets/clips/walkthrough.mp4",
+      "start": 1.6,
+      "src": 0.9,
+      "slot": [
+        13.75,
+        14.4
+      ],
+      "in": "whip",
+      "push": [
+        1.05,
+        1.13
+      ]
+    },
+    {
+      "clip": "assets/clips/cake_4k.mp4",
+      "start": 0.0,
+      "src": 0.72,
+      "slot": [
+        14.4,
+        15.12
+      ],
+      "in": "glitch",
+      "push": [
+        1.0,
+        1.12
+      ],
+      "out": "whip"
+    },
+    {
+      "clip": "assets/clips/crowd_4k.mp4",
+      "start": 0.1,
+      "src": 0.58,
+      "slot": [
+        15.12,
+        15.7
+      ],
+      "in": "whip",
+      "push": [
+        1.04,
+        1.0
+      ]
+    },
+    {
+      "clip": "assets/clips/team_4k.mp4",
+      "start": 0.2,
+      "src": 0.5,
+      "slot": [
+        15.7,
+        16.2
+      ],
+      "in": "punch"
+    },
+    {
+      "clip": "assets/clips/walkthrough.mp4",
+      "start": 2.7,
+      "src": 0.9,
+      "slot": [
+        16.2,
+        16.95
+      ],
+      "in": "flash",
+      "push": [
+        1.1,
+        1.0
+      ],
+      "out": "whip"
+    },
+    {
+      "clip": "assets/clips/shop_board.mp4",
+      "start": 0.0,
+      "src": 0.95,
+      "slot": [
+        16.95,
+        17.9
+      ],
+      "in": "whip",
+      "push": [
+        1.0,
+        1.05
+      ]
+    },
+    {
+      "clip": "assets/clips/shop_board.mp4",
+      "start": 1.0,
+      "src": 0.95,
+      "slot": [
+        17.9,
+        18.85
+      ],
+      "light": "dark"
+    },
+    {
+      "clip": "assets/clips/shop_board.mp4",
+      "start": 1.95,
+      "src": 0.35,
+      "slot": [
+        18.85,
+        19.2
+      ],
+      "light": "flicker"
+    },
+    {
+      "clip": "assets/clips/shop_board.mp4",
+      "start": 2.3,
+      "src": 2.3,
+      "slot": [
+        19.2,
+        20.98
+      ],
+      "in": "flash",
+      "push": [
+        1.0,
+        1.08
+      ]
+    }
   ]
 }
