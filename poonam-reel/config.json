@@ -7,18 +7,20 @@
   ],
   "clips": [
     "assets/clips/walkthrough.mp4",
-    "assets/clips/celebration.mp4",
-    "assets/clips/celebration.mp4",
+    "assets/clips/cake_4k.mp4",
+    "assets/clips/team_4k.mp4",
     "assets/clips/shop_board.mp4",
     "assets/clips/shop_board.mp4"
   ],
   "clip_starts": [
     0.5,
-    64.9,
-    129.4,
+    0,
+    0,
     0,
     1.26
   ],
   "audio": "assets/reference_audio.wav",
-  "text": {}
+  "text": {},
+  "width": 2160,
+  "grade": "eq=contrast=1.08:saturation=1.2:gamma=0.97,colorbalance=rs=0.03:bs=-0.04:rm=0.03:gm=0.0:bm=-0.03:rh=0.03:bh=-0.05,vignette=angle=0.45,unsharp=5:5:0.5"
 }

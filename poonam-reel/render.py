@@ -9,6 +9,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
+SCALE = 1.0
+GRADE = ''
 HERE = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(HERE, 'fonts')
 ORANGE = (232, 110, 32)
@@ -34,6 +36,7 @@ F = {
 
 
 def text_img(txt, fkey, size, color, shadow=True, italic=False, spacing=0):
+    size = int(size * SCALE); spacing = spacing * SCALE
     f = F[fkey](size)
     if spacing:
         widths = [f.getbbox(c)[2] - f.getbbox(c)[0] if c != ' ' else size * .3 for c in txt]
@@ -165,7 +168,7 @@ def build_layers(cfg):
     P = cfg.get('pngs', [None] * 4)
     L = []
     # 1  0.00-0.90  jaisi AAPKI marzi + PNG1 (on the phone)
-    L.append(Layer(load_png(P[0], 'JETHALAL PNG 1\n(on phone)', .88, top=.355), .5, .355, 0.0, .90, 'rise', .40, 'top'))
+    L.append(Layer(load_png(P[0], 'JETHALAL PNG 1\n(on phone)', .88, top=.40, max_w=1.6), .5, .40, 0.0, .90, 'rise', .40, 'top'))
     L.append(Layer(text_img(g('l1a', 'जैसी'), 'hin_thin', 64, WHITE), .33, .135, 0.0, .90, 'fade', .15))
     L.append(Layer(text_img(g('l1b', 'AAPKI'), 'hin_bold', 150, ORANGE), .52, .215, .17, .90, 'pop', .18))
     L.append(Layer(text_img(g('l1c', 'मर्ज़ी'), 'hin_thin', 64, WHITE), .66, .292, .28, .90, 'fade', .12))
@@ -181,11 +184,11 @@ def build_layers(cfg):
     mj.move = (2.88, 3.05, .5, .168, 1.0); L.append(mj)
     L.append(Layer(text_img(g('l4b', 'भाव'), 'hin_bold', 230, ORANGE), .5, .265, 3.05, 3.47, 'pop', .18))
     # 5  3.47-4.70  AUR MERE JAISI service + PNG3 (hands in pocket)
-    L.append(Layer(load_png(P[2], 'JETHALAL PNG 3\n(hands in pocket)', .62, top=.33, max_w=.95), .5, .33, 3.55, 4.70, 'rise', .25, 'top'))
+    L.append(Layer(load_png(P[2], 'JETHALAL PNG 3\n(hands in pocket)', .62, top=.33, crop_bottom=.6, max_w=1.2), .5, .33, 3.55, 4.70, 'rise', .25, 'top'))
     L.append(Layer(text_img(g('l5a', 'AUR MERE JAISI'), 'black', 68, WHITE, italic=True, spacing=4), .5, .18, 3.47, 4.70, 'grow', .12))
     L.append(Layer(text_img(g('l5b', 'SERVICE'), 'black', 92, ORANGE, spacing=4), .5, .245, 4.38, 4.70, 'pop', .15))
     # 6  4.70-5.60  AAPKO KOI Nahi + PNG4 (shrug)
-    L.append(Layer(load_png(P[3], 'JETHALAL PNG 4\n(shrug)', .74, top=.35, max_w=1.15), .5, .35, 4.85, TEXT_END, 'rise', .27, 'top'))
+    L.append(Layer(load_png(P[3], 'JETHALAL PNG 4\n(shrug)', .74, top=.35, max_w=1.6), .5, .35, 4.85, TEXT_END, 'rise', .27, 'top'))
     L.append(Layer(text_img(g('l6a', 'AAPKO KOI'), 'black', 66, WHITE, italic=True, spacing=4), .36, .18, 4.70, TEXT_END, 'slide_left', .2))
     L.append(Layer(text_img(g('l6b', 'Nahi'), 'hin_bold', 150, ORANGE), .55, .255, 5.18, TEXT_END, 'pop', .15))
     return L
@@ -194,7 +197,7 @@ def build_layers(cfg):
 # ---------- B-roll ----------
 def clip_frames(path, n, label, start=0.0):
     if path and os.path.exists(path):
-        vf = f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H},fps={FPS}'
+        vf = f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS}' + (',' + GRADE if GRADE else '')
         p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-i', path, '-frames:v', str(n), '-vf', vf,
                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
         fr = np.frombuffer(p, np.uint8).reshape(-1, H, W, 3).copy()
@@ -265,6 +268,7 @@ def render(cfg, out, stills=None):
 
 if __name__ == '__main__':
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
+    W = cfg.get('width', 1080); H = W * 16 // 9; SCALE = W / 1080; GRADE = cfg.get('grade', '')
     st = None
     if '--still' in sys.argv: st = [float(x) for x in sys.argv[sys.argv.index('--still') + 1].split(',')]
     render(cfg, out, st)
