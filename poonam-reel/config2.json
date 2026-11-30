@@ -1,0 +1,18 @@
+{
+  "width": 2160,
+  "grade": "eq=contrast=1.08:saturation=1.2:gamma=0.97,colorbalance=rs=0.03:bs=-0.04:rm=0.03:gm=0.0:bm=-0.03:rh=0.03:bh=-0.05,vignette=angle=0.45,unsharp=5:5:0.5",
+  "audio": "assets/reference_audio2.wav",
+  "text": {},
+  "footage": [
+    {
+      "clip": "assets/clips/walkthrough.mp4",
+      "start": 0.6,
+      "dur": 3.95
+    },
+    {
+      "clip": "assets/clips/shop_board.mp4",
+      "start": 0,
+      "dur": 4.78
+    }
+  ]
+}
