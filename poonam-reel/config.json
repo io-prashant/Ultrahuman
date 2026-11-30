@@ -6,16 +6,16 @@
     "assets/pngs/4.png"
   ],
   "clips": [
-    "assets/clips/1.mp4",
-    "assets/clips/2.mp4",
-    "assets/clips/3.mp4",
+    "assets/clips/walkthrough.mp4",
+    "assets/clips/celebration.mp4",
+    "assets/clips/celebration.mp4",
     "assets/clips/shop_board.mp4",
     "assets/clips/shop_board.mp4"
   ],
   "clip_starts": [
-    0,
-    0,
-    0,
+    0.5,
+    64.9,
+    129.4,
     0,
     1.26
   ],

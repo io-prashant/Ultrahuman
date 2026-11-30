@@ -197,7 +197,7 @@ def clip_frames(path, n, label, start=0.0):
         vf = f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H},fps={FPS}'
         p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-i', path, '-frames:v', str(n), '-vf', vf,
                             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
-        fr = np.frombuffer(p, np.uint8).reshape(-1, H, W, 3)
+        fr = np.frombuffer(p, np.uint8).reshape(-1, H, W, 3).copy()
         if len(fr) == 0: raise SystemExit(f'could not read {path}')
         while len(fr) < n: fr = np.concatenate([fr, fr[-1:]])     # too short: hold the last frame
         return fr[:n]
